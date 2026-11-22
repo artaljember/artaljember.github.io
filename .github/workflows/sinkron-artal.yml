@@ -14,6 +14,7 @@ on:
       - main
     paths:
       - 'index.html'
+      - 'ARTAL_TES_KONEKSI_HP.html'
       - '.nojekyll'
       - '.github/workflows/sinkron-artal.yml'
 
@@ -153,6 +154,8 @@ jobs:
           test -s index.html || { echo '::error::index.html tidak ada di root repository.'; exit 1; }
           test -s _site/data/site.json || { echo '::error::site.json hasil sinkronisasi tidak tersedia.'; exit 1; }
           cp index.html _site/index.html
+          test -s ARTAL_TES_KONEKSI_HP.html || { echo '::error::ARTAL_TES_KONEKSI_HP.html tidak ditemukan.'; exit 1; }
+          cp ARTAL_TES_KONEKSI_HP.html _site/ARTAL_TES_KONEKSI_HP.html
           if [ -f .nojekyll ]; then cp .nojekyll _site/.nojekyll; fi
 
       - name: Konfigurasi GitHub Pages
