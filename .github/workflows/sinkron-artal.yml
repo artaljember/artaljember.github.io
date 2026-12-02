@@ -156,6 +156,12 @@ jobs:
           cp index.html _site/index.html
           test -s ARTAL_TES_KONEKSI_HP.html || { echo '::error::ARTAL_TES_KONEKSI_HP.html tidak ditemukan.'; exit 1; }
           cp ARTAL_TES_KONEKSI_HP.html _site/ARTAL_TES_KONEKSI_HP.html
+          test -s site.webmanifest || { echo '::error::site.webmanifest tidak ditemukan.'; exit 1; }
+          test -s artal-icon-192.png || { echo '::error::artal-icon-192.png tidak ditemukan.'; exit 1; }
+          test -s artal-icon-512.png || { echo '::error::artal-icon-512.png tidak ditemukan.'; exit 1; }
+          cp site.webmanifest _site/site.webmanifest
+          cp artal-icon-192.png _site/artal-icon-192.png
+          cp artal-icon-512.png _site/artal-icon-512.png
           if [ -f .nojekyll ]; then cp .nojekyll _site/.nojekyll; fi
 
       - name: Konfigurasi GitHub Pages
